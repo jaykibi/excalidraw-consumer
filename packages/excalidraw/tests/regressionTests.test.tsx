@@ -136,7 +136,7 @@ describe("regression tests", () => {
   });
 
   for (const [keys, shape, shouldSelect] of [
-    [`2${KEYS.R}`, "rectangle", true],
+    [`2${KEYS.G}`, "rectangle", true],
     [`3${KEYS.D}`, "diamond", true],
     [`4${KEYS.O}`, "ellipse", true],
     [`5${KEYS.A}`, "arrow", true],

@@ -26,7 +26,7 @@ export const SHAPES = [
   {
     icon: RectangleIcon,
     value: "rectangle",
-    key: KEYS.R,
+    key: KEYS.G,
     numericKey: KEYS["2"],
     fillable: true,
   },
