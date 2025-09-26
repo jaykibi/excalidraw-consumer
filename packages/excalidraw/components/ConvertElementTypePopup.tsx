@@ -90,6 +90,7 @@ import {
   RectangleIcon,
   roundArrowIcon,
   sharpArrowIcon,
+  TriangleIcon,
 } from "./icons";
 
 import type App from "./App";
@@ -305,6 +306,7 @@ const Panel = ({
           ["rectangle", RectangleIcon],
           ["diamond", DiamondIcon],
           ["ellipse", EllipseIcon],
+          ["triangle", TriangleIcon],
         ]
       : [];
 

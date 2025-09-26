@@ -13,6 +13,7 @@ import {
   pointFrom,
   pointDistance,
   type LocalPoint,
+  polygon,
   pointRotateRads,
 } from "@excalidraw/math";
 import {
@@ -66,6 +67,7 @@ import type {
   NonDeletedExcalidrawElement,
   ExcalidrawSelectionElement,
   ExcalidrawLinearElement,
+  ExcalidrawTriangleElement,
   Arrowhead,
   ExcalidrawFreeDrawElement,
   ElementsMap,
@@ -214,7 +216,8 @@ export const generateRoughOptions = (
     case "iframe":
     case "embeddable":
     case "diamond":
-    case "ellipse": {
+    case "ellipse":
+    case "triangle": {
       options.fillStyle = element.fillStyle;
       options.fill = isTransparent(element.backgroundColor)
         ? undefined
@@ -717,6 +720,20 @@ const generateElementShape = (
       );
       return shape;
     }
+    case "triangle": {
+      const width = Math.max(element.width, 1);
+      const height = Math.max(element.height, 1);
+
+      const shape: ElementShapes[typeof element.type] = generator.polygon(
+        [
+          [width / 2, 0], // Top point
+          [0, height], // Bottom left
+          [width, height], // Bottom right
+        ],
+        generateRoughOptions(element),
+      );
+      return shape;
+    }
     case "line":
     case "arrow": {
       let shape: ElementShapes[typeof element.type];
@@ -904,6 +921,31 @@ const generateElbowArrowShape = (
   return d.join(" ");
 };
 
+const getTriangleShape = <Point extends GlobalPoint | LocalPoint>(
+  element: ExcalidrawTriangleElement,
+): GeometricShape<Point> => {
+  const { x, y, width, height, angle } = element;
+  const cx = x + width / 2;
+  const cy = y + height / 2;
+
+  const topPoint = pointFrom<Point>(x + width / 2, y);
+  const leftPoint = pointFrom<Point>(x, y + height);
+  const rightPoint = pointFrom<Point>(x + width, y + height);
+
+  const center = pointFrom<Point>(cx, cy);
+
+  const data = polygon(
+    pointRotateRads(topPoint, center, angle),
+    pointRotateRads(leftPoint, center, angle),
+    pointRotateRads(rightPoint, center, angle),
+  );
+
+  return {
+    type: "polygon",
+    data,
+  };
+};
+
 /**
  * get the pure geometric shape of an excalidraw elementw
  * which is then used for hit detection
@@ -923,6 +965,8 @@ export const getElementShape = <Point extends GlobalPoint | LocalPoint>(
     case "text":
     case "selection":
       return getPolygonShape(element);
+    case "triangle":
+      return getTriangleShape(element);
     case "arrow":
     case "line": {
       const roughShape =
