@@ -2,6 +2,8 @@ import {
   curvePointDistance,
   distanceToLineSegment,
   pointRotateRads,
+  pointFrom,
+  lineSegment,
 } from "@excalidraw/math";
 
 import { ellipse, ellipseDistanceFromPoint } from "@excalidraw/math/ellipse";
@@ -21,6 +23,7 @@ import type {
   ExcalidrawDiamondElement,
   ExcalidrawElement,
   ExcalidrawEllipseElement,
+  ExcalidrawTriangleElement,
   ExcalidrawFreeDrawElement,
   ExcalidrawLinearElement,
   ExcalidrawRectanguloidElement,
@@ -45,6 +48,8 @@ export const distanceToElement = (
       return distanceToDiamondElement(element, elementsMap, p);
     case "ellipse":
       return distanceToEllipseElement(element, elementsMap, p);
+    case "triangle":
+      return distanceToTriangleElement(element, elementsMap, p);
     case "line":
     case "arrow":
     case "freedraw":
@@ -129,6 +134,38 @@ const distanceToEllipseElement = (
     pointRotateRads(p, center, -element.angle as Radians),
     ellipse(center, element.width / 2, element.height / 2),
   );
+};
+
+/**
+ * Returns the distance of a point and the provided triangle element, accounting
+ * for rotation
+ *
+ * @param element The triangle element
+ * @param p The point to consider
+ * @returns The eucledian distance to the outline of the triangle
+ */
+const distanceToTriangleElement = (
+  element: ExcalidrawTriangleElement,
+  elementsMap: ElementsMap,
+  p: GlobalPoint,
+): number => {
+  const center = elementCenterPoint(element, elementsMap);
+  const rotatedPoint = pointRotateRads(p, center, -element.angle as Radians);
+
+  const topPoint = pointFrom(element.x + element.width / 2, element.y);
+  const leftPoint = pointFrom(element.x, element.y + element.height);
+  const rightPoint = pointFrom(
+    element.x + element.width,
+    element.y + element.height,
+  );
+
+  const sideDistances = [
+    distanceToLineSegment(rotatedPoint, lineSegment(topPoint, leftPoint)),
+    distanceToLineSegment(rotatedPoint, lineSegment(leftPoint, rightPoint)),
+    distanceToLineSegment(rotatedPoint, lineSegment(rightPoint, topPoint)),
+  ];
+
+  return Math.min(...sideDistances);
 };
 
 const distanceToLinearOrFreeDraElement = (

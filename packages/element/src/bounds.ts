@@ -212,6 +212,35 @@ export class ElementBounds {
       const maxX = Math.max(x11, x12, x22, x21);
       const maxY = Math.max(y11, y12, y22, y21);
       bounds = [minX, minY, maxX, maxY];
+    } else if (element.type === "triangle") {
+      const topX = element.x + element.width / 2;
+      const topY = element.y;
+      const leftX = element.x;
+      const leftY = element.y + element.height;
+      const rightX = element.x + element.width;
+      const rightY = element.y + element.height;
+
+      const [x11, y11] = pointRotateRads(
+        pointFrom(topX, topY),
+        pointFrom(cx, cy),
+        element.angle,
+      );
+      const [x12, y12] = pointRotateRads(
+        pointFrom(leftX, leftY),
+        pointFrom(cx, cy),
+        element.angle,
+      );
+      const [x22, y22] = pointRotateRads(
+        pointFrom(rightX, rightY),
+        pointFrom(cx, cy),
+        element.angle,
+      );
+
+      const minX = Math.min(x11, x12, x22);
+      const minY = Math.min(y11, y12, y22);
+      const maxX = Math.max(x11, x12, x22);
+      const maxY = Math.max(y11, y12, y22);
+      bounds = [minX, minY, maxX, maxY];
     } else if (element.type === "ellipse") {
       const w = (x2 - x1) / 2;
       const h = (y2 - y1) / 2;
