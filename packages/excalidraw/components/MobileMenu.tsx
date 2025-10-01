@@ -19,6 +19,7 @@ import { LockButton } from "./LockButton";
 import { PenModeButton } from "./PenModeButton";
 import { Section } from "./Section";
 import Stack from "./Stack";
+import { ClearCanvasButton } from "./ClearCanvasButton";
 
 import type { ActionManager } from "../actions/manager";
 import type {
@@ -155,6 +156,7 @@ export const MobileMenu = ({
           appState.multiElement ? "finalize" : "duplicateSelection",
         )}
         {actionManager.renderAction("deleteSelectedElements")}
+        <ClearCanvasButton isMobile title={t("buttons.clearReset")} />
         <div>
           {actionManager.renderAction("undo")}
           {actionManager.renderAction("redo")}

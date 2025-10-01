@@ -63,6 +63,7 @@ import { ImageExportDialog } from "./ImageExportDialog";
 import { Island } from "./Island";
 import { JSONExportDialog } from "./JSONExportDialog";
 import { LaserPointerButton } from "./LaserPointerButton";
+import { ClearCanvasButton } from "./ClearCanvasButton";
 
 import "./LayerUI.scss";
 import "./Toolbar.scss";
@@ -370,6 +371,12 @@ const LayerUI = ({
                               activeTool={appState.activeTool}
                               UIOptions={UIOptions}
                               app={app}
+                            />
+
+                            <div className="App-toolbar__divider" />
+
+                            <ClearCanvasButton
+                              title={t("buttons.clearReset")}
                             />
                           </Stack.Row>
                         </Island>
