@@ -3,6 +3,8 @@ import {
   queryByText,
   fireEvent,
   queryByTestId,
+  getAllByTestId,
+  queryAllByTestId,
   waitFor,
 } from "@testing-library/react";
 import { vi } from "vitest";
@@ -1974,8 +1976,10 @@ describe("history", () => {
         expect(h.history.isRedoStackEmpty).toBeTruthy();
       });
 
-      const undoButton = queryByTestId(container, "button-undo");
-      const redoButton = queryByTestId(container, "button-redo");
+      const undoButtons = getAllByTestId(container, "button-undo");
+      const redoButtons = getAllByTestId(container, "button-redo");
+      const undoButton = undoButtons[0];
+      const redoButton = redoButtons[0];
 
       expect(undoButton).toBeDisabled();
       expect(redoButton).toBeDisabled();
@@ -2023,8 +2027,8 @@ describe("history", () => {
         expect(h.history.isRedoStackEmpty).toBeTruthy();
       });
 
-      expect(queryByTestId(container, "button-undo")).toBeDisabled();
-      expect(queryByTestId(container, "button-redo")).toBeDisabled();
+      expect(getAllByTestId(container, "button-undo")[0]).toBeDisabled();
+      expect(getAllByTestId(container, "button-redo")[0]).toBeDisabled();
 
       // testing undo button
       // -----------------------------------------------------------------------
@@ -2037,21 +2041,21 @@ describe("history", () => {
 
       expect(h.history.isUndoStackEmpty).toBeFalsy();
       expect(h.history.isRedoStackEmpty).toBeTruthy();
-      expect(queryByTestId(container, "button-undo")).not.toBeDisabled();
-      expect(queryByTestId(container, "button-redo")).toBeDisabled();
+      expect(getAllByTestId(container, "button-undo")[0]).not.toBeDisabled();
+      expect(getAllByTestId(container, "button-redo")[0]).toBeDisabled();
 
       API.executeAction(actionToggleViewMode);
       expect(h.state.viewModeEnabled).toBe(true);
 
-      expect(queryByTestId(container, "button-undo")).toBeNull();
-      expect(queryByTestId(container, "button-redo")).toBeNull();
+      expect(queryAllByTestId(container, "button-undo")).toHaveLength(0);
+      expect(queryAllByTestId(container, "button-redo")).toHaveLength(0);
 
       API.executeAction(actionToggleViewMode);
       expect(h.state.viewModeEnabled).toBe(false);
 
       await waitFor(() => {
-        expect(queryByTestId(container, "button-undo")).not.toBeDisabled();
-        expect(queryByTestId(container, "button-redo")).toBeDisabled();
+        expect(getAllByTestId(container, "button-undo")[0]).not.toBeDisabled();
+        expect(getAllByTestId(container, "button-redo")[0]).toBeDisabled();
       });
 
       // testing redo button
@@ -2061,22 +2065,22 @@ describe("history", () => {
 
       expect(h.history.isUndoStackEmpty).toBeTruthy();
       expect(h.history.isRedoStackEmpty).toBeFalsy();
-      expect(queryByTestId(container, "button-undo")).toBeDisabled();
-      expect(queryByTestId(container, "button-redo")).not.toBeDisabled();
+      expect(getAllByTestId(container, "button-undo")[0]).toBeDisabled();
+      expect(getAllByTestId(container, "button-redo")[0]).not.toBeDisabled();
 
       API.executeAction(actionToggleViewMode);
       expect(h.state.viewModeEnabled).toBe(true);
 
-      expect(queryByTestId(container, "button-undo")).toBeNull();
-      expect(queryByTestId(container, "button-redo")).toBeNull();
+      expect(queryAllByTestId(container, "button-undo")).toHaveLength(0);
+      expect(queryAllByTestId(container, "button-redo")).toHaveLength(0);
 
       API.executeAction(actionToggleViewMode);
       expect(h.state.viewModeEnabled).toBe(false);
 
       expect(h.history.isUndoStackEmpty).toBeTruthy();
       expect(h.history.isRedoStackEmpty).toBeFalsy();
-      expect(queryByTestId(container, "button-undo")).toBeDisabled();
-      expect(queryByTestId(container, "button-redo")).not.toBeDisabled();
+      expect(getAllByTestId(container, "button-undo")[0]).toBeDisabled();
+      expect(getAllByTestId(container, "button-redo")[0]).not.toBeDisabled();
     });
   });
 

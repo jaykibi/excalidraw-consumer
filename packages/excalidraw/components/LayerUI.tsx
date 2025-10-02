@@ -358,6 +358,9 @@ const LayerUI = ({
 
                             <div className="App-toolbar__divider" />
 
+                            {actionManager.renderAction("undo")}
+                            {actionManager.renderAction("redo")}
+
                             <HandButton
                               checked={isHandToolActive(appState)}
                               onChange={() => onHandToolToggle()}
